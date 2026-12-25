@@ -174,7 +174,7 @@ theorem Scheme.Hom.exists_degree_le (p : X ⟶ Spec (.of k)) (q : Y ⟶ Spec (.o
   have := Scheme.Hom.isScalarTower_functionFieldMapAlgebra p q f hf
   have := p.essFiniteType_functionFieldAlgebra
   have : Algebra.EssFiniteType Y.functionField X.functionField := .of_comp k _ _
-  obtain ⟨d, hd⟩ := exists_finrank_le_of_isAlgebraic.{u} (F := Y.functionField)
+  obtain ⟨d, hd⟩ := Algebra.EssFiniteType.exists_finrank_le.{u} (F := Y.functionField)
     (M := X.functionField)
   refine ⟨d, fun Z _ g h _ _ hgh ↦ ?_⟩
   let := h.functionFieldMapAlgebra
@@ -183,11 +183,6 @@ theorem Scheme.Hom.exists_degree_le (p : X ⟶ Spec (.of k)) (q : Y ⟶ Spec (.o
     .of_algebraMap_eq fun x ↦ by
       simp only [RingHom.algebraMap_toAlgebra, ← hgh, Scheme.Hom.functionFieldMap_comp,
         CommRingCat.hom_comp, RingHom.comp_apply]
-  rw [Scheme.Hom.degree]
-  by_cases hfin : Module.Finite Y.functionField Z.functionField
-  · have : Algebra.IsAlgebraic Y.functionField Z.functionField := .of_finite _ _
-    exact hd Z.functionField
-  · rw [Module.finrank_of_not_finite hfin]
-    exact Nat.zero_le _
+  exact hd Z.functionField
 
 end AlgebraicGeometry

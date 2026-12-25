@@ -8,6 +8,7 @@ module
 public import MathlibStaging.Init
 public import Mathlib.FieldTheory.FinTrdeg
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
+public import Mathlib.FieldTheory.LinearDisjoint
 public import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
 public import Mathlib.RingTheory.Localization.Module
 public import Mathlib.RingTheory.MvPolynomial.Tower
@@ -55,21 +56,30 @@ theorem AlgebraicIndependent.linearIndependent_adjoin {ι σ L : Type*} [Field L
   have hpi : p i = 0 := MvPolynomial.ext _ _ fun m ↦ hcoeff m i hi
   exact Subtype.ext (by rw [← hp, hpi, map_zero, ZeroMemClass.coe_zero])
 
-/-- In a finitely generated field extension `M / F`, the degrees of the algebraic extensions of
-`F` contained in `M` are bounded. Indeed, for a transcendence basis `y` of `M / F`, such an
-extension `L` is linearly disjoint from `F(y)`, so `[L : F] ≤ [M : F(y)]`, and `M / F(y)` is
-finite. -/
-theorem exists_finrank_le_of_isAlgebraic [Algebra.EssFiniteType F M] :
-    ∃ d : ℕ, ∀ (L : Type v) [Field L] [Algebra F L] [Algebra L M] [IsScalarTower F L M]
-      [Algebra.IsAlgebraic F L], Module.finrank F L ≤ d := by
+/-- Let `L` be an algebraic extension of `F` inside `M` and let `y` be algebraically independent
+over `F` in `M`. Then `F(y)` and `L` are linearly disjoint over `F`. -/
+theorem AlgebraicIndependent.linearDisjoint_adjoin {σ L : Type*} [Field L] [Algebra F L]
+    [Algebra L M] [IsScalarTower F L M] [Algebra.IsAlgebraic F L] {y : σ → M}
+    (hy : AlgebraicIndependent F y) : (adjoin F (Set.range y)).LinearDisjoint L :=
+  .of_basis_right' (Module.Basis.ofVectorSpace F L)
+    (hy.linearIndependent_adjoin (Module.Basis.ofVectorSpace F L).linearIndependent)
+
+/-- In a finitely generated field extension `M / F`, the degrees of the finite extensions of `F`
+contained in `M` are bounded (infinite extensions have `finrank` zero). Indeed, for a
+transcendence basis `y` of `M / F`, such an extension `L` is linearly disjoint from `F(y)`, so
+`[L : F] ≤ [M : F(y)]`, and `M / F(y)` is finite. -/
+theorem Algebra.EssFiniteType.exists_finrank_le [Algebra.EssFiniteType F M] :
+    ∃ d : ℕ, ∀ (L : Type v) [Field L] [Algebra F L] [Algebra L M] [IsScalarTower F L M],
+      Module.finrank F L ≤ d := by
   obtain ⟨s, hs⟩ := exists_finset_isTranscendenceBasis F M
   have := hs.isAlgebraic_field
-  have : Algebra.EssFiniteType (adjoin F (Set.range ((↑) : s → M))) M := .of_comp F _ M
-  have := Algebra.finite_of_essFiniteType_of_isAlgebraic
-    (F := adjoin F (Set.range ((↑) : s → M))) (E := M)
-  refine ⟨Module.finrank (adjoin F (Set.range ((↑) : s → M))) M, fun L _ _ _ _ _ ↦ ?_⟩
+  set K := IntermediateField.adjoin F (Set.range ((↑) : s → M))
+  have : Algebra.EssFiniteType K M := .of_comp F _ M
+  have := Algebra.finite_of_essFiniteType_of_isAlgebraic (F := K) (E := M)
+  refine ⟨Module.finrank K M, fun L _ _ _ _ ↦ ?_⟩
   by_cases h : Module.Finite F L
-  · have hli := hs.1.linearIndependent_adjoin (L := L) (Module.finBasis F L).linearIndependent
+  · have : Algebra.IsAlgebraic F L := .of_finite F L
+    have hli := hs.1.linearIndependent_adjoin (L := L) (Module.finBasis F L).linearIndependent
     simpa using hli.fintype_card_le_finrank
   · rw [Module.finrank_of_not_finite h]
     exact Nat.zero_le _
