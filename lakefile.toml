@@ -22,7 +22,7 @@ weak.linter.style.longFile = 1500
 name = "mathlib"
 scope = "leanprover-community"
 # Latest mathlib master commit (2026-12-21); the staging library tracks mathlib master.
-rev = "9dc978a03e61da9d7e24175a80d4b7accef4bcbd"
+rev = "edb16c160bec3b41b5417345b054a8d0cb069aec"
 
 [[lean_lib]]
 name = "MathlibStaging"
