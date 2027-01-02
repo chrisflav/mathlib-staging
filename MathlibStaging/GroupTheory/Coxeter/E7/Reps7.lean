@@ -26,181 +26,184 @@ namespace CoxeterMatrix.E₇
 open Hurwitz.ChainCertificate.Data
 
 
-set_option maxRecDepth 1000000 in
+-- The kernel needs a recursion depth above 1000 for some of these checks (the default 512 is not
+-- enough); 1100 suffices for all of them.
+
+set_option maxRecDepth 1100 in
 theorem reps_412 : data.checkReps 412 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_413 : data.checkReps 413 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_414 : data.checkReps 414 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_415 : data.checkReps 415 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_416 : data.checkReps 416 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_417 : data.checkReps 417 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_418 : data.checkReps 418 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_419 : data.checkReps 419 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_420 : data.checkReps 420 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_421 : data.checkReps 421 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_422 : data.checkReps 422 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_423 : data.checkReps 423 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_424 : data.checkReps 424 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_425 : data.checkReps 425 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_426 : data.checkReps 426 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_427 : data.checkReps 427 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_428 : data.checkReps 428 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_429 : data.checkReps 429 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_430 : data.checkReps 430 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_431 : data.checkReps 431 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_432 : data.checkReps 432 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_433 : data.checkReps 433 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_434 : data.checkReps 434 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_435 : data.checkReps 435 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_436 : data.checkReps 436 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_437 : data.checkReps 437 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_438 : data.checkReps 438 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_439 : data.checkReps 439 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_440 : data.checkReps 440 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_441 : data.checkReps 441 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_442 : data.checkReps 442 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_443 : data.checkReps 443 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_444 : data.checkReps 444 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_445 : data.checkReps 445 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_446 : data.checkReps 446 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_447 : data.checkReps 447 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_448 : data.checkReps 448 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_449 : data.checkReps 449 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_450 : data.checkReps 450 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_451 : data.checkReps 451 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_452 : data.checkReps 452 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_453 : data.checkReps 453 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_454 : data.checkReps 454 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_455 : data.checkReps 455 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_456 : data.checkReps 456 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_457 : data.checkReps 457 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_458 : data.checkReps 458 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_459 : data.checkReps 459 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_460 : data.checkReps 460 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_461 : data.checkReps 461 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_462 : data.checkReps 462 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_463 : data.checkReps 463 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_464 : data.checkReps 464 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_465 : data.checkReps 465 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_466 : data.checkReps 466 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_467 : data.checkReps 467 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_468 : data.checkReps 468 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_469 : data.checkReps 469 1 = true := by decide +kernel
 
-set_option maxRecDepth 1000000 in
+set_option maxRecDepth 1100 in
 theorem reps_470 : data.checkReps 470 1 = true := by decide +kernel
 
 theorem checkReps_part7 : data.checkReps 412 59 = true := by

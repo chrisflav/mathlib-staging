@@ -48,3 +48,9 @@ info: 'CoxeterMatrix.E₇.lewisConjecture' depends on axioms: [propext, Classica
 -/
 #guard_msgs in
 #print axioms CoxeterMatrix.E₇.lewisConjecture
+
+/--
+info: 'CoxeterMatrix.E₇.hurwitzEquiv_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms CoxeterMatrix.E₇.hurwitzEquiv_iff

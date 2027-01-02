@@ -94,8 +94,9 @@ colours over all roots), which are invariant under conjugation.
 
 Measured in Python (`tree.py`, `stabs.py`, `fingerprint.py`): with the refined colours and
 `k ∈ {0, 1}`, the chains are exact for all 832 representatives (the product of the numbers of
-live candidates is the order of the stabilizer). There are 14770 candidates in total, with only
-312 nodes of dead subtrees. The fingerprints of the 832 representatives are distinct. Without
+live candidates is the order of the stabilizer). There are 14221 candidate entries in total (13906 live and 315 dead; the number of entries
+in the committed `HurwitzData*.lean`, and what `chains.py` reports), with only 312 nodes of dead
+subtrees. The fingerprints of the 832 representatives are distinct. Without
 the refinement the dead subtrees have about 11000 nodes. With only the simple roots as base,
 about 40 % of the chains are not exact.
 
